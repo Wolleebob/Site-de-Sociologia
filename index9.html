@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Sociológico Gamificado</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #222, #555);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  .quiz-container {
+    background: #2c2f33;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  h1 {
+    color: #00bcd4;
+  }
+
+  .question {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+  }
+
+  .options button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #444;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .options button:hover {
+    background: #00bcd4;
+    color: #000;
+  }
+
+  .correct {
+    background-color: #4caf50 !important;
+    color: white;
+  }
+
+  .wrong {
+    background-color: #f44336 !important;
+    color: white;
+  }
+
+  #next-btn {
+    background: #00bcd4;
+    color: #000;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+  }
+
+  #next-btn:hover {
+    background: #00e5ff;
+  }
+
+  .score {
+    font-size: 1.3em;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <h1>Quiz Sociológico Gamificado 🧠</h1>
+  <div id="quiz">
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <button id="next-btn">Próxima</button>
+  </div>
+</div>
+
+<script>
+const quizData = [
+  {
+    question: "O que é estratificação social?",
+    options: [
+      "A divisão da sociedade em grupos com diferentes níveis de poder, renda e prestígio.",
+      "A unificação social promovida pelos movimentos sociais.",
+      "A igualdade econômica entre as classes sociais.",
+      "Um fenômeno restrito a sociedades antigas."
+    ],
+    correct: 0,
+    justification: "Estratificação social refere-se às camadas hierárquicas que organizam as desigualdades em termos de poder, riqueza e prestígio."
+  },
+  {
+    question: "Segundo Pierre Bourdieu, o que caracteriza a violência simbólica?",
+    options: [
+      "A agressão física entre grupos rivais.",
+      "Uma forma de dominação invisível e não física, exercida por meios simbólicos.",
+      "A violência policial contra manifestantes.",
+      "O bullying explícito nas escolas."
+    ],
+    correct: 1,
+    justification: "Violência simbólica é o controle social através de imposições culturais e simbólicas que passam a ser aceitas como naturais."
+  },
+  {
+    question: "Qual é o papel da indústria cultural, segundo críticos como Adorno e Horkheimer?",
+    options: [
+      "Produzir bens culturais que promovem a liberdade.",
+      "Criar produtos culturais padronizados que reforçam a dominação social.",
+      "Garantir diversidade cultural para todos os grupos sociais.",
+      "Facilitar a expressão artística livre."
+    ],
+    correct: 1,
+    justification: "A indústria cultural é vista como um mecanismo que massifica a cultura e manipula o consenso social para manter estruturas de poder."
+  },
+  {
+    question: "A estratificação social impede:",
+    options: [
+      "A mobilidade entre as classes sociais.",
+      "O aumento da diversidade cultural.",
+      "A organização de sindicatos.",
+      "O consumo de bens culturais."
+    ],
+    correct: 0,
+    justification: "Estratificação social rígida dificulta ou impede a mobilidade social entre as camadas."
+  },
+  {
+    question: "Violência simbólica pode ser considerada:",
+    options: [
+      "Uma forma consciente de repressão física.",
+      "Um tipo de dominação que o dominado muitas vezes aceita como normal.",
+      "Um método de marketing agressivo.",
+      "Uma revolta social."
+    ],
+    correct: 1,
+    justification: "A violência simbólica atua por meio da naturalização da dominação, onde mesmo os dominados participam da legitimação."
+  },
+  {
+    question: "A indústria cultural contribui para:",
+    options: [
+      "Transformar a cultura em mercadoria e banalizá-la.",
+      "Aumentar a diversidade e a crítica social.",
+      "Fortalecer o pensamento crítico.",
+      "Libertar o indivíduo das estruturas sociais."
+    ],
+    correct: 0,
+    justification: "Ela padroniza e comercializa a cultura, reduzindo possibilidades de crítica ou mudança social."
+  },
+  {
+    question: "Uma consequência da estratificação social é:",
+    options: [
+      "Exclusão social e desigualdade econômica.",
+      "Distribuição equitativa de bens.",
+      "Aumento da solidariedade universal.",
+      "Igualdade educacional."
+    ],
+    correct: 0,
+    justification: "A estratificação gera exclusão e desigualdade."
+  },
+  {
+    question: "Qual elemento não faz parte da violência simbólica?",
+    options: [
+      "Linguagem corporal e comportamento.",
+      "Coerção física explícita.",
+      "Reconhecimento cultural dominante.",
+      "Normas sociais internalizadas."
+    ],
+    correct: 1,
+    justification: "A violência simbólica atua sem a necessidade de violência física."
+  },
+  {
+    question: "A indústria cultural foi criticada porque:",
+    options: [
+      "Valoriza a individualidade.",
+      "Cria cultura para entretenimento com crítica social.",
+      "Reproduz o status quo e estimula o conformismo.",
+      "Promove resistência cultural."
+    ],
+    correct: 2,
+    justification: "Ela mantém a dominação ao reproduzir padrões culturais que impedem mudanças."
+  },
+  {
+    question: "A estratificação social baseia-se em alguns critérios, exceto:",
+    options: [
+      "Renda e poder.",
+      "Prestígio social.",
+      "Origem genética.",
+      "Educação."
+    ],
+    correct: 2,
+    justification: "A origem genética pessoal não é critério para estratificação social."
+  },
+  {
+    question: "A violência simbólica também pode ser:",
+    options: [
+      "Uma imposição educativa que exclui certos grupos.",
+      "Violência física nas escolas.",
+      "Crime organizado.",
+      "Protesto contra o sistema."
+    ],
+    correct: 0,
+    justification: "É comum na educação quando padrões dominantes excluem quem não os segue."
+  },
+  {
+    question: "Um desafio da indústria cultural para a sociologia é:",
+    options: [
+      "Entender como influencia o comportamento e relações sociais.",
+      "Promover a homogeneização da cultura.",
+      "Denunciar crimes virtuais.",
+      "Estudar processos históricos exclusivamente."
+    ],
+    correct: 0,
+    justification: "Sociologia busca compreender a influência da indústria cultural no comportamento humano."
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const nextBtn = document.getElementById("next-btn");
+
+function loadQuestion() {
+  const q = quizData[currentQuestion];
+  questionEl.textContent = `${currentQuestion + 1}. ${q.question}`;
+  optionsEl.innerHTML = "";
+  q.options.forEach((option, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = option;
+    btn.onclick = () => selectAnswer(index);
+    optionsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(index) {
+  const q = quizData[currentQuestion];
+  const buttons = optionsEl.querySelectorAll("button");
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add("correct");
+    else if (i === index && i !== q.correct) btn.classList.add("wrong");
+  });
+
+  const justification = document.createElement("p");
+  justification.textContent = q.justification;
+  justification.style.marginTop = "10px";
+  justification.style.fontStyle = "italic";
+  optionsEl.appendChild(justification);
+
+  if (index === q.correct) score++;
+  nextBtn.style.display = "block";
+}
+
+nextBtn.addEventListener("click", () => {
+  currentQuestion++;
+  if (currentQuestion < quizData.length) {
+    loadQuestion();
+    nextBtn.style.display = "none";
+  } else {
+    showScore();
+  }
+});
+
+function showScore() {
+  quiz.innerHTML = `
+    <h2>🎉 Você concluiu o quiz!</h2>
+    <p class="score">Pontuação: ${score} de ${quizData.length}</p>
+    <p>${score === quizData.length ? "Excelente! 🏆" : score > 8 ? "Muito bom! 👏" : "Continue estudando! 📚"}</p>
+  `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

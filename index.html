@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estratificação Social e Conceitos Sociológicos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #f2fa08;
+            color: black;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+        }
+
+        section {
+            padding: 20px;
+            margin: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+
+        <h1>Estratificação Social e Conceitos Sociológicos</h1>
+        <p>Exploração dos conceitos e teorias sobre a desigualdade social, violência simbólica e indústria cultural.</p>
+        <img src="midia.jpg" max width="600">
+    </header>
+    
+    <section id="estratificacao">
+        <h2>Estratificação Social</h2>
+        <p>A estratificação social é a forma como as sociedades se organizam em camadas ou hierarquias desiguais, onde a posição de um indivíduo é determinada por fatores como riqueza, renda, ocupação, educação, raça e gênero.</p>
+    
+        <img src="tirinha.jpg" alt="Estratificação social" width="600">
+        <button onclick="toggleVisibility('fundamento')">Saiba mais sobre o Fundamento da Desigualdade</button>
+        <div id="fundamento" class="hidden">
+            <p>Esta organização gera e sustenta desigualdades, definindo as oportunidades de vida e o acesso a recursos e bens materiais. Diferentes posições sociais resultam em diferentes graus de poder e prestígio.</p>
+        </div>
+    </section>
+
+    <section id="violencia">
+        <h2>Violência Simbólica</h2>
+        <p>A violência simbólica, segundo Pierre Bourdieu, refere-se à imposição de uma visão de mundo e valores de um grupo dominante sobre outros, sem o uso de força física. Ela é invisível, muitas vezes aceita como natural, e se manifesta em instituições como a escola, a família e a mídia.</p>
+        
+        <img src="violencia.jpg" alt="Violência simbólica" width="600">
+        <button onclick="toggleVisibility('mecanismo')">Entenda o Mecanismo da Violência Simbólica</button>
+        <div id="mecanismo" class="hidden">
+            <p>Essa violência atua através da linguagem, símbolos e discursos, reforçando a dominação e contribuindo para a reprodução da estrutura social. Exemplo: certos sotaques, padrões estéticos ou hábitos de consumo são valorizados, enquanto outros são estigmatizados.</p>
+        </div>
+    </section>
+
+    <section id="industria">
+        <h2>Indústria Cultural</h2>
+        <p>A indústria cultural, segundo Adorno e Horkheimer, refere-se à transformação da cultura em mercadoria nas sociedades capitalistas. A arte e o entretenimento se tornam produtos padronizados e homogêneos, desprovidos de sua essência crítica.</p>
+        <img src="Industria-cultural.jpg" alt="Indústria cultural" width="600">
+        <button onclick="toggleVisibility('efeitos')">Veja os Efeitos da Indústria Cultural</button>
+        <div id="efeitos" class="hidden">
+            <p>Essa indústria promove a passividade e o consumismo, manipulando gostos e comportamentos das massas. Ao ditar tendências, padroniza o comportamento social e interfere na diversidade cultural.</p>
+        </div>
+    </section>
+    
+    <section id="teoricos">
+        <h2> Os dois Teóricos Clássicos mais conhecidos</h2>
+        <div>
+            <h3>Karl Marx</h3>
+            <p>Concentrou-se na estratificação de classes, determinada pela posição dos indivíduos nas relações de produção (proprietários versus não proprietários dos meios de produção).</p>
+            <img src="Karl-Marx.jpg" alt="Karl Marx" width="600">
+        </div>
+        <div>
+            <h3>Max Weber</h3>
+            <p>Apresentou uma visão mais complexa, incluindo não apenas a classe (fator econômico), mas também o status (prestígio social) e o partido (poder político), como determinantes da posição social.</p>
+            <img src="Max-Weber.jpg" alt="Max Weber" width="600"
+        </div>
+    </section>
+    
+    <section id="interconexoes">
+        <h2>Interconexões entre Conceitos</h2>
+        <p>As interações entre estratificação social, violência simbólica e indústria cultural revelam como as estruturas de poder operam na sociedade moderna:</p>
+        <ul>
+            <li><strong>Indústria Cultural a serviço da Violência Simbólica:</strong> A indústria cultural reforça padrões da classe dominante, normalizando a desigualdade.</li>
+            <li><strong>Legitimação da Estratificação:</strong> A padronização cultural legitima a desigualdade social, associando sucesso ao consumo.</li>
+            <li><strong>Reprodução da Desigualdade:</strong> A violência simbólica e a indústria cultural contribuem para a aceitação da subordinação de grupos sociais marginalizados.</li>
+        </ul>
+    </section>
+   
+    <section id="link">
+        <h2>Quizz gamificado de Sociologia</h2>
+        <p>Clique aqui para responder um Quizz</p>
+        <a href="index9.html" target="_blank">
+            <button>Ir para a próxima página</button>
+        </a>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 Sociologia Interativa</p>
+    </footer>
+
+    <script>
+        function toggleVisibility(elementId) {
+            const element = document.getElementById(elementId);
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+            } else {
+                element.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
